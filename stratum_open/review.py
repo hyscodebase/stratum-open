@@ -485,8 +485,9 @@ def _verification_rejected(value: Any) -> bool:
     if value is False:
         return True
     if isinstance(value, str):
-        first_word = re.search(r"[a-z]+", value.lower())
-        return first_word is not None and first_word.group() == "no"
+        # A bare verdict or verdict punctuation is explicit; prose such as
+        # "no idea" and "no doubt" does not reject the finding.
+        return re.match(r"^\s*no(?:\s*$|[.,:;!?])", value, re.IGNORECASE) is not None
     return False
 
 
